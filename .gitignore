@@ -1,0 +1,31 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Local analysis outputs
+logs/
+output/
+results/
+notebooks/results/
+
+# Large local datasets
+data/raw/**
+!data/raw/
+!data/raw/**/
+!data/raw/**/.gitkeep
+
+data/processed/**
+!data/processed/
+!data/processed/**/
+!data/processed/**/.gitkeep
+
+# OS noise
+Thumbs.db
+.DS_Store

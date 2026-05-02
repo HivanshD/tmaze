@@ -1,0 +1,183 @@
+# ============================================================================
+# MASTER CONFIGURATION FILE
+# T-Maze Hippocampal Place Field Analysis
+# ============================================================================
+#
+# This file contains all parameters for preprocessing AND analysis.
+#
+# ============================================================================
+
+# ==== PROJECT INFORMATION ====
+project:
+  name: "T-Maze Hippocampal Place Field Analysis"
+  lab: "Langone Health - Neuroscience"
+  created: "2026-01-19"
+  version: "2.0"
+
+# ==== GLOBAL PARAMETERS ====
+imaging:
+  fps: 20.0                           # Imaging frame rate (Hz)
+  frames_per_tiff: 1000              # Frames per TIFF file (usually 1000, sometimes 500)
+  
+spatial:
+  px_per_cm: 5.0                     # Pixels per centimeter spatial calibration
+  
+behavioral:
+  bodypart: "bodypart1"              # DLC bodypart to use for tracking
+  likelihood_threshold: 0.9          # Minimum DLC confidence for good tracking
+  max_jump_px: 50.0                  # Maximum frame-to-frame displacement (pixels)
+  max_gap_frames: 5                  # Maximum gap length to interpolate (frames)
+
+# ==== PREPROCESSING PARAMETERS ====
+preprocessing:
+  # Trajectory cleaning
+  fill_short_gaps: true              # Fill gaps <= max_gap_frames
+  leave_long_gaps_as_nan: true       # Leave long gaps as NaN (don't bridge)
+  
+  # Speed calculation (for analysis, not for filtering during preprocessing)
+  smooth_sigma_frames: 1             # Gaussian smoothing for speed calculation
+  
+# ==== ANALYSIS PARAMETERS ====
+# (For future place field analysis)
+analysis:
+  # Speed threshold for analysis
+  speed_threshold_cm_s: 2.0          # Minimum speed for "running" epochs (cm/s)
+  
+  # Spatial binning
+  bin_size_2d_px: 20.0              # 2D spatial bins (pixels)
+  bin_size_1d_px: 20.0              # 1D linearized bins (pixels)
+  smooth_sigma_bins: 1.0            # Gaussian smoothing (bins)
+  min_occupancy_sec: 0.1            # Minimum occupancy per bin (seconds)
+  
+  # Place field detection
+  min_peak_rate_hz: 0.5             # Minimum peak firing rate
+  min_spatial_info_bits: 0.5        # Minimum spatial information (bits/spike)
+  n_shuffles: 200                   # Number of circular shuffles
+  alpha: 0.05                       # Significance level
+  min_field_size_bins: 3            # Minimum contiguous bins for a field
+
+# ==== MOUSE INFORMATION ====
+mice:
+  Waffles:
+    id: "C03345931"
+    genotype: "APP/PS1"
+    sex: "M"
+    dob: "2025-06-27"                # Date of birth
+
+# ==== SESSION INFORMATION ====
+sessions:
+  
+  # ---- 0703 Peptide ----
+  0703_Peptide:
+    mouse: "Waffles"
+    date: "2025-07-03"
+    drug: "Peptide"
+    notes: "First peptide session"
+    
+    trial1:  # Familiar
+      context: "familiar"
+      tiff_start_index: 40
+      neural_length_sec: 4508.8
+      video_length_sec: 4499.0
+      calculated_offset: 4.9
+      
+    trial2:  # Novelty
+      context: "novelty"
+      tiff_start_index: 16
+      neural_length_sec: 2709.4
+      video_length_sec: 2701.0
+      calculated_offset: 4.2
+  
+  # ---- 0711 TW1 ----
+  0711_TW1:
+    mouse: "Waffles"
+    date: "2025-07-11"
+    drug: "TW1"
+    notes: "TW1 drug condition"
+    
+    trial1:  # Familiar
+      context: "familiar"
+      tiff_start_index: 46
+      neural_length_sec: 4517.6
+      video_length_sec: 4505.0
+      calculated_offset: 6.3
+      
+    trial2:  # Novelty
+      context: "novelty"
+      tiff_start_index: 18
+      neural_length_sec: 2751.8
+      video_length_sec: 2744.0
+      calculated_offset: 3.9
+  
+  # ---- 0714 Saline ----
+  0714_Saline:
+    mouse: "Waffles"
+    date: "2025-07-14"
+    drug: "Saline"
+    notes: "First saline session"
+    
+    trial1:  # Familiar
+      context: "familiar"
+      tiff_start_index: 40
+      neural_length_sec: 4507.9
+      video_length_sec: 4496.0
+      calculated_offset: 6.0
+      
+    trial2:  # Novelty
+      context: "novelty"
+      tiff_start_index: 19
+      neural_length_sec: 2721.6
+      video_length_sec: 2716.0
+      calculated_offset: 2.8
+  
+  # ---- 0825 Saline ----
+  0825_Saline:
+    mouse: "Waffles"
+    date: "2025-08-25"
+    drug: "Saline"
+    notes: "Second saline session"
+    
+    trial1:  # Familiar
+      context: "familiar"
+      tiff_start_index: 48
+      neural_length_sec: 4576.8
+      video_length_sec: 4568.0
+      calculated_offset: 4.4
+      
+    trial2:  # Novelty
+      context: "novelty"
+      tiff_start_index: 12
+      neural_length_sec: 2969.0
+      video_length_sec: 2962.0
+      calculated_offset: 3.5
+
+# ==== FILE NAMING CONVENTIONS ====
+file_patterns:
+  dlc_trial1: "{date}_trial1_DLC.csv"
+  dlc_trial2: "{date}_trial2_DLC.csv"
+  hdf5_trial1: "*_cnmf.hdf5"
+  hdf5_trial2: "*_cnmf(1).hdf5"
+
+# ==== QUALITY CONTROL ====
+qc:
+  alignment:
+    max_acceptable_lag_sec: 1.0
+    min_correlation: 0.1
+    
+  tracking:
+    min_likelihood_mean: 0.4
+    max_fraction_low_likelihood: 0.3
+    
+  neural:
+    min_neurons: 100
+    min_activity_rate: 0.01
+
+# ==== VISUALIZATION ====
+visualization:
+  dpi: 150
+  figure_format: "png"
+  save_svg: false
+  colormaps:
+    occupancy: "viridis"
+    rate_map: "jet"
+    population: "viridis"
