@@ -1,0 +1,15 @@
+# T-maze CA1 place-cell / remapping pipeline — Python deps.
+# Pinned to the versions the corrected pipeline was developed/validated against (2026-07).
+# Newer patch versions are generally fine; these are the tested ones.
+numpy==2.1.3
+scipy==1.15.3
+pandas==2.2.3
+scikit-learn==1.6.1
+h5py==3.12.1
+matplotlib==3.10.0
+PyYAML==6.0.2
+
+# For running/executing the notebook (optional if you only use the scripts):
+jupyter
+nbconvert
+nbformat
